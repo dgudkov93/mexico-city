@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discover Mexico City | Tourism</title>
+    
+    <!-- Google Fonts: Poppins for headings, Montserrat for body text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Social Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --color-terracotta: #E63972;
+            --color-terracotta-dark: #C02257;
+            --color-yellow: #FFD166;
+            --color-teal: #2A9D8F;
+            --color-teal-dark: #1F7C72;
+            --color-white: #FFFFFF;
+            --color-light-bg: #F3F8FF;
+            --color-text-dark: #1F2937;
+            --color-text-muted: #4B5563;
+            
+            --font-heading: 'Poppins', sans-serif;
+            --font-body: 'Montserrat', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--color-text-dark);
+            background-color: var(--color-white);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            color: var(--color-text-dark);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--color-terracotta);
+            color: var(--color-white);
+            box-shadow: 0 4px 15px rgba(230, 57, 114, 0.38);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-terracotta-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(230, 57, 114, 0.55);
+        }
+
+        /* --- HEADER / NAVBAR --- */
+        header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--color-white);
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--color-yellow);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--color-white);
+            font-weight: 600;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-yellow);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            /* Placeholder Image with Gradient Overlay */
+            background: linear-gradient(
+                rgba(0, 0, 0, 0.4), 
+                rgba(0, 0, 0, 0.6)
+            ), url('https://images.unsplash.com/photo-1518105779142-d975f22f1b0a?q=80&w=2000&auto=format&fit=crop') center/cover no-repeat;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            color: var(--color-white);
+            line-height: 1.2;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: var(--color-white);
+            margin-bottom: 40px;
+            font-weight: 500;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about {
+            padding: 100px 0;
+            background-color: var(--color-white);
+            text-align: center;
+        }
+
+        .about h2 {
+            font-size: 2.5rem;
+            color: var(--color-teal);
+            margin-bottom: 30px;
+        }
+
+        .about p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            color: var(--color-text-muted);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        /* --- ATTRACTIONS SECTION --- */
+        .attractions {
+            padding: 100px 0;
+            background-color: var(--color-light-bg);
+        }
+
+        .attractions h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--color-terracotta);
+            margin-bottom: 60px;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .card {
+            background-color: var(--color-white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .card-img-container {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .card-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover .card-img-container img {
+            transform: scale(1.1);
+        }
+
+        .card-content {
+            padding: 30px;
+        }
+
+        .card-content h3 {
+            font-size: 1.4rem;
+            color: var(--color-teal);
+            margin-bottom: 15px;
+        }
+
+        .card-content p {
+            color: var(--color-text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .card-link {
+            color: var(--color-terracotta);
+            font-weight: 700;
+            font-family: var(--font-heading);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.3s;
+        }
+
+        .card-link:hover {
+            color: var(--color-yellow);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--color-text-dark);
+            color: var(--color-white);
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            gap: 30px;
+        }
+
+        .footer-logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .footer-logo span {
+            color: var(--color-yellow);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: #CCCCCC;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--color-yellow);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--color-white);
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--color-teal);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            color: #999;
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* In a real app, you'd add a hamburger menu here */
+            }
+            
+            .navbar {
+                justify-content: center;
+            }
+
+            .about, .attractions {
+                padding: 60px 0;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="container navbar">
+            <a href="#" class="logo">VIVA<span>CDMX</span></a>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#about">Experience</a></li>
+                <li><a href="#attractions">Attractions</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero">
+            <div class="hero-content">
+                <h1>Discover the Magic of Mexico City</h1>
+                <p>Immerse yourself in centuries of history, vibrant street culture, and world-renowned culinary delights in the heart of Mexico.</p>
+                <a href="#attractions" class="btn btn-primary">Plan Your Trip</a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about">
+            <div class="container">
+                <h2>A City Like No Other</h2>
+                <p>Mexico City is a bustling metropolis where ancient traditions meet modern innovation. From the savory aromas of street tacos to majestic Aztec ruins and breathtaking colonial architecture, every corner tells a vibrant story.</p>
+                <p>Experience the warmth of its people, the explosion of colors in local markets, and an energetic pulse that never sleeps. Whether you are a foodie, a history buff, or an art lover, CDMX has something unforgettable waiting for you.</p>
+            </div>
+        </section>
+
+        <!-- Top Attractions Section -->
+        <section id="attractions" class="attractions">
+            <div class="container">
+                <h2>Top Attractions</h2>
+                
+                <div class="grid-container">
+                    <!-- Card 1 -->
+                    <div class="card">
+                        <div class="card-img-container">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Zocalo_CDMX_2.jpg/1280px-Zocalo_CDMX_2.jpg" alt="Zocalo of Mexico City">
+                        </div>
+                        <div class="card-content">
+                            <h3>The Zócalo</h3>
+                            <p>Stand in the historic heart of the city, surrounded by the stunning Metropolitan Cathedral, the National Palace, and centuries of rich history.</p>
+                            <a href="#" class="card-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="card">
+                        <div class="card-img-container">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Teotihuacan_Pyramid_of_the_Sun.jpg/1280px-Teotihuacan_Pyramid_of_the_Sun.jpg" alt="Teotihuacan Pyramids">
+                        </div>
+                        <div class="card-content">
+                            <h3>Teotihuacan</h3>
+                            <p>Just a short trip from the city center, climb the magnificent ancient Pyramids of the Sun and the Moon in the 'City of the Gods'.</p>
+                            <a href="#" class="card-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="card">
+                        <div class="card-img-container">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Museo_Frida_Kahlo_Coyoac%C3%A1n.jpg/1280px-Museo_Frida_Kahlo_Coyoac%C3%A1n.jpg" alt="Frida Kahlo Museum">
+                        </div>
+                        <div class="card-content">
+                            <h3>Frida Kahlo Museum</h3>
+                            <p>Explore the fascinating life, art, and vibrant world of Mexico's most iconic artist in her historic Blue House located in Coyoacán.</p>
+                            <a href="#" class="card-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="card">
+                        <div class="card-img-container">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Palacio_de_Bellas_Artes_2013.jpg/1280px-Palacio_de_Bellas_Artes_2013.jpg" alt="Palacio de Bellas Artes">
+                        </div>
+                        <div class="card-content">
+                            <h3>Bellas Artes</h3>
+                            <p>Admire the iconic marble palace, its sweeping murals, and top-tier performances in one of Latin America's most beautiful cultural venues.</p>
+                            <a href="#" class="card-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Card 5 -->
+                    <div class="card">
+                        <div class="card-img-container">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Xochimilco_Trajineras.jpg/1280px-Xochimilco_Trajineras.jpg" alt="Xochimilco canals and colorful trajineras">
+                        </div>
+                        <div class="card-content">
+                            <h3>Xochimilco Canals</h3>
+                            <p>Float through vibrant waterways on colorful trajineras while enjoying live music, local snacks, and a festive atmosphere.</p>
+                            <a href="#" class="card-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Card 6 -->
+                    <div class="card">
+                        <div class="card-img-container">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Castillo_de_Chapultepec_CDMX.jpg/1280px-Castillo_de_Chapultepec_CDMX.jpg" alt="Chapultepec Castle overlooking Mexico City">
+                        </div>
+                        <div class="card-content">
+                            <h3>Chapultepec Castle</h3>
+                            <p>Walk through historic halls and panoramic terraces above Chapultepec Park, with spectacular views of the city skyline.</p>
+                            <a href="#" class="card-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">VIVA<span>CDMX</span></div>
+                
+                <ul class="footer-links">
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Tours</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Visit Mexico City Tourism. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
